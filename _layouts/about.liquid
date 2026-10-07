@@ -4,24 +4,6 @@ layout: default
 {% include publication_list_style.html %}
 <div class="post about-page">
   <div class="about-lead">
-    {% if page.profile %}
-      <aside class="profile">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: 768px) 210px, 190px{% endcapture %}
-          {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Wenyang Liu" cache_bust=true %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </aside>
-    {% endif %}
-
     <header class="post-header">
       <div class="profile-heading">
         <h1 class="post-title">
@@ -41,6 +23,24 @@ layout: default
         <p class="header-contact">{{ page.contact_line }}</p>
       {% endif %}
     </header>
+
+    {% if page.profile %}
+      <aside class="profile">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% if page.profile.image_circular %}
+            {% assign profile_image_class = 'img-fluid rounded-circle' %}
+          {% else %}
+            {% assign profile_image_class = 'img-fluid rounded' %}
+          {% endif %}
+          {% capture sizes %}(min-width: 768px) 210px, 112px{% endcapture %}
+          {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Wenyang Liu" cache_bust=true %}
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </aside>
+    {% endif %}
 
     <div class="about-summary">
       {{ page.intro | markdownify }}

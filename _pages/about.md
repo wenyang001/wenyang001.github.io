@@ -15,7 +15,7 @@ contact_line: >
   <a class="contact-item" href="https://scholar.google.com/citations?user=gksRZlMAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
 
 intro: |
-  I am a **Research Fellow** at the Hyundai–NTU–A*STAR Corporate Lab, working with [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/). My research focuses on **computer vision and multimodal learning**, with interests in foundation models, visual understanding, and robust representation learning. I aim to develop visual models that generalize across tasks and environments and adapt effectively to new data.
+  I am a **Research Fellow** at the Hyundai–NTU–A*STAR Corporate Lab, working with [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/). My research focuses on **computer vision and multimodal learning**, spanning image restoration, visual recognition, and foundation models for industrial perception.
 
   I received my Ph.D. in Electrical and Electronic Engineering from **Nanyang Technological University**, advised by [Prof. Lap-Pui Chau](https://www.polyu.edu.hk/eee/people/academic-staff-and-teaching-staff/prof-chau-lap-pui/) (IEEE Fellow) and [Assoc. Prof. Kim-Hui Yap](https://dr.ntu.edu.sg/entities/person/Yap-Kim-Hui), and hold M.Eng. and B.Eng. degrees from **Chongqing University**. My work includes first-author papers at CVPR, ACM Multimedia, and IEEE Transactions on Multimedia, with **300+ citations** across **20+ publications**.
 
@@ -25,31 +25,31 @@ project_experience:
     title: Industrial Robotic Perception
     organization: Hyundai–NTU–A*STAR Corporate Lab
     organization_short: Hyundai–NTU–A*STAR
-    summary: Develop foundation-model-based anomaly detection, open-vocabulary perception and 6D pose estimation for inspecting and grasping unfamiliar industrial parts.
+    summary: Develop foundation-model-based anomaly detection, open-vocabulary perception and 6D pose estimation. Validated a grasping pipeline on industrial parts through on-site robot demonstrations.
     output: ACM MM
     current: true
   - period: Jun 2025 – Nov 2025
     title: Human–Robot Collaboration
     organization: Schaeffler–NTU Corporate Lab · Phase III
     organization_short: Schaeffler–NTU
-    summary: Evaluated RGB- and depth-based 3D human pose estimation and developed motion retargeting for human–robot collaboration.
+    summary: Evaluated 3D human pose estimation from RGB and depth data. Developed motion retargeting methods to transfer human movements to robots for human–robot collaboration.
   - period: Dec 2024 – Jun 2025
     title: Image Watermarking & Security
     organization: DSO National Laboratories
     organization_prefix: "Funded by"
-    summary: Developed robust image watermarking and self-supervised watermark removal, evaluated under compression, noise and resizing.
+    summary: Developed robust image watermarking and self-supervised watermark removal without paired clean images. Evaluated performance under JPEG compression, noise and resizing.
     output: JVCIR
   - period: Mar 2024 – Dec 2024
     title: Open-Vocabulary Industrial Vision
     organization: Schaeffler–NTU Corporate Lab · Phase II
     organization_short: Schaeffler–NTU
-    summary: Developed open-vocabulary detection and segmentation, and studied human–object interaction recognition with limited supervision.
+    summary: Developed open-vocabulary detection and segmentation for recognizing objects beyond fixed categories. Studied human–object interaction recognition with limited supervision.
     output: EMNLP · ACM MM · KBS
   - period: Jan 2021 – Mar 2024
     title: Image and Video Restoration
     organization: National Research Foundation
     organization_prefix: "Funded by"
-    summary: Developed image and video recovery methods for damaged flash storage, alongside lightweight image super-resolution models.
+    summary: Developed methods to recover images and videos from damaged storage. Built lightweight super-resolution models and byte–image representations for identifying file fragments without metadata.
     output: CVPR · NeurIPS · IEEE TMM
   - period: Sep 2017 – Jul 2020
     title: Efficient Video & AI Computing
@@ -68,7 +68,7 @@ social: false
 announcements:
   enabled: true
   scrollable: false
-  limit: 4
+  limit: 5
 
 latest_posts:
   enabled: false

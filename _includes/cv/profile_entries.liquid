@@ -22,7 +22,13 @@
             <h3>{{ entry.studyType }}</h3>
             <p class="cv-entry-organization">{{ entry.institution }}</p>
           {% when 'publications' %}
-            <h3>{{ entry.title }}</h3>
+            <h3>
+              {% if entry.url -%}
+                <a href="{{ entry.url }}">{{ entry.title }}</a>
+              {%- else -%}
+                {{- entry.title -}}
+              {%- endif %}
+            </h3>
             <p class="cv-entry-organization">{{ entry.publisher }}</p>
         {% endcase %}
         {% if entry.summary %}

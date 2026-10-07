@@ -18,7 +18,7 @@
   }
   .cv > .card,
   .cv > .cv-section {
-    margin: 0 0 1.25rem !important;
+    margin: 0 0 1rem !important;
     padding: 1.25rem !important;
     border: 1px solid var(--global-divider-color);
     border-radius: 6px;
@@ -42,9 +42,9 @@
   }
   .cv-entry {
     display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.4rem;
   }
   .cv-entry:last-child {
     margin-bottom: 0;
@@ -81,6 +81,16 @@
     font-weight: 600;
     line-height: 1.45;
   }
+  .cv-entry h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cv-entry h3 a:hover,
+  .cv-entry h3 a:focus-visible {
+    color: var(--global-hover-color);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
   .cv .cv-entry-organization {
     margin: 0;
     font-size: 0.925rem;
@@ -101,7 +111,7 @@
     margin: 0 0 0.4rem;
     padding-left: 0.2rem;
     font-size: 0.925rem;
-    line-height: 1.6;
+    line-height: 1.55;
   }
   .cv-entry-highlights li::marker {
     color: var(--global-text-color-light);
@@ -130,7 +140,7 @@
     color: var(--global-text-color);
     font-size: 0.925rem;
   }
-  @media (max-width: 575px) {
+  @media (max-width: 767px) {
     .cv > .card,
     .cv > .cv-section {
       padding: 1rem !important;
