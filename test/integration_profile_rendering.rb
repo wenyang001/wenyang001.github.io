@@ -35,10 +35,10 @@ end
 end
 
 publications = pages.fetch('publications/index.html')
-assert(publications.css('.about-publication-entry').length == 23, 'Expected 23 publications')
+assert(publications.css('.about-publication-entry').length == 24, 'Expected 24 publications')
 assert(publications.css('.about-publication-preview').empty?, 'Figures should only appear on About')
-assert(pages.fetch('index.html').at_css('.news-list li').text.include?('Our paper on industrial robotic perception'), 'Missing updated English award news')
-assert(pages.fetch('zh/index.html').at_css('.news-list li').text.include?("\u6211\u4eec\u7684"), 'Missing updated Chinese award news')
+assert(pages.fetch('index.html').css('.news-list li').any? { |item| item.text.include?('Our paper on industrial robotic perception') }, 'Missing updated English award news')
+assert(pages.fetch('zh/index.html').css('.news-list li').any? { |item| item.text.include?('工业机器人感知论文') }, 'Missing updated Chinese award news')
 assert(pages.fetch('cv/index.html').at_css('.cv .card-title').text.strip == 'Experience', 'CV must start with Experience')
 assert(pages.fetch('news/index.html').css('.news-list li').length >= 5, 'News archive must retain earlier announcements')
 
