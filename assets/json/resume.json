@@ -35,7 +35,7 @@
       "highlights": [
         "Developed **DriftAD** for few-shot anomaly detection with CLIP, achieving up to **1.5-point gains** in 1-shot AUROC and PRO. First-author paper at **ACM Multimedia 2026**.",
         "Extended to zero-shot anomaly detection with **TRACE**, using CLIP and DINOv3; **submitted to AAAI 2027**.",
-        "Built an open-vocabulary perception and grasping pipeline for unfamiliar object categories. Validated on industrial parts and demonstrated in on-site robotic grasping; filed a related patent."
+        "Built an open-vocabulary grasping pipeline for unfamiliar object categories and demonstrated it on industrial parts on site. The team filed a related patent application."
       ]
     },
     {
@@ -88,6 +88,13 @@
     }
   ],
   "publications": [
+    {
+      "title": "When Visual Adaptation Erodes Text Anchors: Cross-Model Anchor Sharing for Zero-Shot Anomaly Detection",
+      "url": "https://arxiv.org/abs/2612.05319",
+      "releaseDate": "2026",
+      "publisher": "arXiv preprint arXiv:2612.05319",
+      "summary": "First author."
+    },
     {
       "title": "DriftAD: Visually-Guided Text Drift for Few-Shot Industrial Anomaly Detection",
       "url": "https://arxiv.org/abs/2608.23723",
