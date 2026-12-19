@@ -28,6 +28,7 @@
   .cv .card-title {
     margin: 0 0 1rem;
     color: var(--profile-heading);
+    font-family: var(--profile-display-font);
     font-size: 1.5rem;
     font-weight: 600 !important;
     line-height: 1.3;
@@ -63,7 +64,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  .cv .cv-entry-location {
+  .cv .cv-entry-location,
+  .cv .cv-authorship {
+    display: block;
     margin: 0.4rem 0 0;
     color: var(--global-text-color-light);
     font-size: 0.8rem;
@@ -101,6 +104,22 @@
     color: var(--global-text-color-light);
     font-size: 0.925rem;
     line-height: 1.6;
+  }
+  .cv .cv-section-publications .cv-entry {
+    margin-bottom: 1.125rem;
+  }
+  .cv .cv-section-publications .cv-entry:last-child {
+    margin-bottom: 0;
+  }
+  .cv .cv-section-publications .cv-entry-organization {
+    color: var(--global-text-color-light);
+  }
+  .cv .cv-section-publications .cv-entry-summary p {
+    font-size: 0.875rem;
+    margin-top: 0.125rem;
+  }
+  .cv .cv-section-publications .cv-entry h3 {
+    text-wrap: pretty;
   }
   .cv .cv-entry-highlights {
     margin: 0.5rem 0 0;
@@ -146,7 +165,7 @@
       padding: 1rem !important;
     }
     .cv .card-title {
-      font-size: 1.5rem;
+      font-size: 1.35rem;
     }
     .cv-entry {
       grid-template-columns: minmax(0, 1fr);
@@ -158,7 +177,8 @@
       align-items: center;
       gap: 0.4rem 0.75rem;
     }
-    .cv .cv-entry-location {
+    .cv .cv-entry-location,
+    .cv .cv-authorship {
       margin: 0;
     }
   }
@@ -463,10 +483,13 @@
         <!-- Publications -->
         {% if site.data.resume.publications.size > 0 %}
           <a class="anchor" id="publications"></a>
-          <div class="cv-section">
-            <h2 class="card-title cv-publications-title font-weight-medium">
-              {{ page.cv_publications_label | default: 'Publications' }}
-            </h2>
+          <div class="cv-section cv-section-publications">
+            <div class="profile-section-heading">
+              <h2 class="card-title cv-publications-title font-weight-medium">
+                {{ page.cv_publications_label | default: 'Publications' }}
+              </h2>
+              <a href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
             <div>
               {% assign entries = site.data.resume.publications %}
               {% include cv/profile_entries.liquid entries=entries kind='publications' %}

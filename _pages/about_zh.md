@@ -4,22 +4,25 @@ title: 关于
 permalink: /zh/
 lang: zh-CN
 subtitle: >
-  <span class="research-keywords"><span>计算机视觉</span> <span>多模态 AI</span> <span>视觉语言模型</span></span>
+  <strong>研究员</strong> <span>南洋理工大学</span>
 language_url: /
 language_label: English
 language_code: en
 contact_line: >
   <a class="contact-item" href="mailto:wenyang001@e.ntu.edu.sg"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>wenyang001@e.ntu.edu.sg</span></a>
   <span class="contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>新加坡</span></span>
-  <a class="contact-item" href="/assets/pdf/LIU_WENYANG_CV.pdf" target="_blank" rel="noopener noreferrer" title="简历 (PDF)" aria-label="简历 (PDF)"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>CV</span></a>
-  <a class="contact-item" href="https://www.linkedin.com/in/wenyangliu"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-  <a class="contact-item" href="https://scholar.google.com/citations?user=gksRZlMAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
+  <span class="profile-resources">
+    <a class="contact-item" href="/assets/pdf/LIU_WENYANG_CV.pdf" target="_blank" rel="noopener noreferrer" title="简历 (PDF)" aria-label="简历 (PDF)"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>CV</span></a>
+    <a class="contact-item" href="https://www.linkedin.com/in/wenyangliu"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="contact-item" href="https://scholar.google.com/citations?user=gksRZlMAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
+  </span>
 nav: false
 intro: |
-  我目前在 Hyundai–NTU–A*STAR Corporate Lab 担任 **Research Fellow**，与 [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/) 合作研究。我的研究聚焦于**计算机视觉与多模态学习**，涵盖图像恢复、视觉识别，以及面向工业感知的基础模型。
+  我从事**计算机视觉与多模态学习**研究，聚焦工业质检与机器人感知。在 Hyundai–NTU–A*STAR Corporate Lab，我与 [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/) 合作，将视觉语言模型用于小样本与零样本异常检测，以及面向机器人抓取的开放词汇感知。
 
-  我在**南洋理工大学**获得电气与电子工程博士学位，导师为 [Prof. Lap-Pui Chau](https://www.polyu.edu.hk/eee/people/academic-staff-and-teaching-staff/prof-chau-lap-pui/)（IEEE Fellow）和 [Assoc. Prof. Kim-Hui Yap](https://dr.ntu.edu.sg/entities/person/Yap-Kim-Hui)，此前在**重庆大学**获得工学硕士和工学学士学位。以第一作者身份在 CVPR、ACM Multimedia 和 IEEE Transactions on Multimedia 发表论文，累计论文 **20 余篇**，获得 **300 余次引用**。
+  我在**南洋理工大学**获得电气与电子工程博士学位，师从 [Prof. Lap-Pui Chau](https://www.polyu.edu.hk/eee/people/academic-staff-and-teaching-staff/prof-chau-lap-pui/)（IEEE Fellow）和 [Assoc. Prof. Kim-Hui Yap](https://dr.ntu.edu.sg/entities/person/Yap-Kim-Hui)，此前在**重庆大学**获得工学硕士和学士学位。我的第一作者论文涵盖[图像修复](#liu2023bitstream_cvpr)（CVPR）、[超分辨率](#liu2026promptsr)（IEEE TMM）和[异常检测](#liu2026driftad)（ACM Multimedia）。
 
+show_projects: false
 project_experience_label: 科研项目
 project_experience:
   - period: 2025年11月 – 至今
@@ -61,7 +64,7 @@ project_experience:
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false
+  image_circular: true
 
 selected_papers: true
 selected_papers_label: 精选论文
@@ -70,7 +73,8 @@ social: false
 announcements:
   enabled: true
   scrollable: false
-  limit: 5
+  limit: 3
+  url: /zh/news/
 announcements_label: 最新消息
 
 latest_posts:

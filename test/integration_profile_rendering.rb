@@ -7,6 +7,10 @@ def assert(condition, message)
   raise message unless condition
 end
 
+def rankings(paper)
+  paper.css('.rankings .ranking-badge').map { |badge| badge.text.strip }.grep(/^(CCF|CAS|JCR) /)
+end
+
 pages = %w[index.html zh/index.html publications/index.html cv/index.html news/index.html].to_h do |path|
   [path, Nokogiri::HTML(File.read(File.join(site, path)))]
 end
@@ -28,7 +32,17 @@ end
   page = pages.fetch(path)
   entries = page.css('.about-publication-entry')
   assert(entries.length == 9, "#{path}: expected nine selected papers")
+  entries.each do |entry|
+    assert(!entry.at_css('.paper-highlight')&.text.to_s.strip.empty?, "#{path}: missing summary for #{entry['id']}")
+    assert(entry.at_css('.paper-link')&.[]('href') == entry.at_css('.title a')['href'], "#{path}: mismatched paper link for #{entry['id']}")
+    full_entry = pages.fetch('publications/index.html').at_css("##{entry['id']}")
+    assert(full_entry, "#{path}: missing publication for #{entry['id']}")
+    assert(rankings(entry) == rankings(full_entry), "#{path}: inconsistent rankings for #{entry['id']}")
+  end
   ids = entries.map { |entry| entry['id'] }
+  page.css('.about-summary a[href^="#"]').each do |link|
+    assert(ids.include?(link['href'].delete_prefix('#')), "#{path}: missing paper target #{link['href']}")
+  end
   assert(ids.index('liu2023byte') == ids.index('liu2023bitstream_cvpr') + 1, "#{path}: AICAS must follow CVPR")
   assert(page.at_css('#liu2023byte .about-publication-award')&.text == 'Oral', "#{path}: missing AICAS Oral label")
   assert(page.css('.about-publication-preview img').length == entries.length, "#{path}: missing selected-paper figures")
@@ -37,9 +51,16 @@ end
 publications = pages.fetch('publications/index.html')
 assert(publications.css('.about-publication-entry').length == 25, 'Expected 25 publications')
 assert(publications.css('.about-publication-preview').empty?, 'Figures should only appear on About')
+assert(publications.css('.paper-highlight').empty?, 'Paper summaries should only appear on About')
+assert(publications.at_css('.rankings'), 'Full publications must retain rankings')
 assert(pages.fetch('index.html').css('.news-list li').any? { |item| item.text.include?('Our paper on industrial robotic perception') }, 'Missing updated English award news')
 assert(pages.fetch('zh/index.html').css('.news-list li').any? { |item| item.text.include?('工业机器人感知论文') }, 'Missing updated Chinese award news')
-assert(pages.fetch('cv/index.html').at_css('.cv .card-title').text.strip == 'Experience', 'CV must start with Experience')
+cv = pages.fetch('cv/index.html')
+assert(cv.at_css('.cv .card-title').text.strip == 'Experience', 'CV must start with Experience')
+papers = cv.css('.cv-section-publications .cv-entry')
+assert(!papers.empty? && papers.all? { |paper| paper.at_css('.cv-authorship') }, 'CV publication missing authorship')
+years = papers.map { |paper| Integer(paper.at_css('.cv-entry-date').text.strip) }
+assert(years == years.sort.reverse, 'CV publications must be ordered newest first')
 %w[index.html zh/index.html publications/index.html cv/index.html].each do |path|
   assert(pages.fetch(path).at_css('a[href="https://arxiv.org/abs/2612.05319"]'), "#{path}: missing CoMAS preprint link")
 end

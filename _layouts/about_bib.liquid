@@ -2,11 +2,7 @@
 ---
 <div class="about-publication-entry" id="{{ entry.key }}">
   {% if entry.about_image and page.layout == 'about' %}
-    {% assign preview_class = 'about-publication-preview' %}
-    {% if entry.key == 'liu2023bitstream_cvpr' %}
-      {% assign preview_class = 'about-publication-preview about-publication-preview-cvpr' %}
-    {% endif %}
-    <figure class="{{ preview_class }}">
+    <figure class="about-publication-preview">
       <a
         href="{{ '/assets/img/publication_preview/' | append: entry.about_image | relative_url }}"
         target="_blank"
@@ -29,6 +25,16 @@
         {{ entry.title }}
       {% endif %}
     </h3>
+
+    {% assign highlight = null %}
+    {% if page.layout == 'about' %}
+      {% assign highlight = site.data.paper_highlights[entry.key] %}
+    {% endif %}
+    {% if highlight %}
+      <p class="paper-highlight">
+        {% if page.lang == 'zh-CN' %}{{ highlight.zh }}{% else %}{{ highlight.en }}{% endif %}
+      </p>
+    {% endif %}
 
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -95,23 +101,38 @@
       </div>
     {% endif %}
 
-    {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
-    <div class="periodical">
-      {%- if entry.type == 'article' -%}
-        <em>{{ entry.journal }}</em>
-      {%- elsif proceedings contains entry.type -%}
-        <em>{{ entry.booktitle }}</em>
-      {%- endif -%}
-      {%- if entry.year %}, {{ entry.year }}{% endif %}
-    </div>
-
+    {% unless highlight %}
+      {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
+      <div class="periodical">
+        {%- if entry.type == 'article' -%}
+          <em>{{ entry.journal }}</em>
+        {%- elsif proceedings contains entry.type -%}
+          <em>{{ entry.booktitle }}</em>
+        {%- endif -%}
+        {%- if entry.year %}, {{ entry.year }}{% endif %}
+      </div>
+    {% endunless %}
     <div class="about-publication-meta">
-      {% if entry.abbr -%}
-        <span class="about-publication-venue">{{ entry.abbr }}</span>
-      {%- endif %}
-      {% if entry.presentation -%}
-        <span class="ranking-badge about-publication-award">{{ entry.presentation }}</span>
-      {%- endif %}
+      {% if highlight %}
+        <span class="about-publication-venue" title="{{ entry.journal | default: entry.booktitle | strip_html | escape }}">
+          {% if entry.abbr == 'arXiv' %}
+            {% if page.lang == 'zh-CN' %}预印本{% else %}Preprint{% endif %}
+          {% else %}
+            {{ entry.abbr }}
+          {% endif %}
+          {{ entry.year }}
+        </span>
+        {% if entry.presentation %}
+          <span class="about-publication-award">{{ entry.presentation }}</span>
+        {% endif %}
+      {% else %}
+        {% if entry.abbr -%}
+          <span class="about-publication-venue">{{ entry.abbr }}</span>
+        {%- endif %}
+        {% if entry.presentation -%}
+          <span class="ranking-badge about-publication-award">{{ entry.presentation }}</span>
+        {%- endif %}
+      {% endif %}
       {% if entry.ccf or entry.cas or entry.jcr or entry.citations %}
         <div class="rankings">
           {% if entry.ccf -%}
@@ -131,8 +152,14 @@
           {%- endif %}
         </div>
       {% endif %}
-      {% if entry.abstract or entry.bibtex_show %}
+      {% if page.layout == 'about' or entry.abstract or entry.bibtex_show %}
         <div class="links">
+          {% if page.layout == 'about' and entry.url %}
+            <a href="{{ entry.url }}" class="paper-link">
+              <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+              {% if entry.abbr == 'arXiv' %}arXiv:{{ entry.url | split: '/' | last }}{% elsif page.lang == 'zh-CN' %}论文{% else %}Paper{% endif %}
+            </a>
+          {% endif %}
           {% if entry.abstract -%}
             <a
               class="abstract btn btn-sm z-depth-0"
@@ -141,8 +168,13 @@
               aria-label="{% if page.lang == 'zh-CN' %}摘要{% else %}Abstract{% endif %}: {{ entry.title | escape }}"
               aria-expanded="false"
               aria-controls="abstract-{{ entry.key }}"
-              >Abs</a
             >
+              {%- if page.layout == 'about' -%}
+                {%- if page.lang == 'zh-CN' %}摘要{% else %}Abstract{% endif -%}
+              {%- else -%}
+                Abs
+              {%- endif -%}
+            </a>
           {%- endif %}
           {% if entry.bibtex_show -%}
             <a
@@ -152,8 +184,9 @@
               aria-label="BibTeX: {{ entry.title | escape }}"
               aria-expanded="false"
               aria-controls="bibtex-{{ entry.key }}"
-              >Bib</a
             >
+              {%- if page.layout == 'about' %}BibTeX{% else %}Bib{% endif -%}
+            </a>
           {%- endif %}
         </div>
       {% endif %}

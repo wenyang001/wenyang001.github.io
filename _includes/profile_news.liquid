@@ -7,10 +7,13 @@
       </time>
       <div>
         {% if page.lang == 'zh-CN' %}
-          {{ item.zh | markdownify | remove: '<p>' | remove: '</p>' }}
+          {% assign message = item.zh %}
+          {% if page.layout == 'about' %}{% assign message = item.brief_zh | default: message %}{% endif %}
         {% else %}
-          {{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}
+          {% assign message = item.content %}
+          {% if page.layout == 'about' %}{% assign message = item.brief | default: message %}{% endif %}
         {% endif %}
+        {{ message | markdownify | remove: '<p>' | remove: '</p>' }}
       </div>
     </li>
   {% endfor %}

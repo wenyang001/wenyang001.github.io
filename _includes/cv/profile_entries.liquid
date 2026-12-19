@@ -9,6 +9,9 @@
             {{ entry.startDate | date: '%Y' }} &ndash; {% if entry.endDate == 'Present' %}Present{% else %}{{ entry.endDate | date: '%Y' }}{% endif %}
           {% endif %}
         </span>
+        {% if include.kind == 'publications' and entry.authorship %}
+          <span class="cv-authorship">{{ entry.authorship }}</span>
+        {% endif %}
         {% if entry.location %}
           <p class="cv-entry-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ entry.location }}</p>
         {% endif %}

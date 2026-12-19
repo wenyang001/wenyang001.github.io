@@ -93,70 +93,73 @@
       "url": "https://arxiv.org/abs/2612.05319",
       "releaseDate": "2026",
       "publisher": "arXiv preprint arXiv:2612.05319",
-      "summary": "First author. Manuscript under peer review."
+      "authorship": "First author",
+      "summary": "Manuscript under peer review."
     },
     {
       "title": "DriftAD: Visually-Guided Text Drift for Few-Shot Industrial Anomaly Detection",
       "url": "https://arxiv.org/abs/2608.23723",
       "releaseDate": "2026",
       "publisher": "Proceedings of the ACM International Conference on Multimedia (ACM MM, CCF-A)",
-      "summary": "First author."
-    },
-    {
-      "title": "Bitstream-Corrupted JPEG Images Are Restorable: Two-Stage Compensation and Alignment Framework for Image Restoration",
-      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Liu_Bitstream-Corrupted_JPEG_Images_Are_Restorable_Two-Stage_Compensation_and_Alignment_Framework_CVPR_2023_paper.html",
-      "releaseDate": "2023",
-      "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR, CCF-A)",
-      "summary": "First author."
+      "authorship": "First author"
     },
     {
       "title": "PromptSR: Cascade Prompting for Lightweight Image Super-Resolution",
       "url": "https://arxiv.org/abs/2507.04118",
       "releaseDate": "2026",
       "publisher": "IEEE Transactions on Multimedia (CCF-A, CAS Q1 Top, JCR Q1)",
-      "summary": "First author."
-    },
-    {
-      "title": "ByteNet: Rethinking Multimedia File Fragment Classification through Visual Perspectives",
-      "url": "https://arxiv.org/abs/2410.20855",
-      "releaseDate": "2024",
-      "publisher": "IEEE Transactions on Multimedia (CCF-A, CAS Q1 Top, JCR Q1)",
-      "summary": "First author."
+      "authorship": "First author"
     },
     {
       "title": "SSH-Net: A Self-Supervised and Hybrid Network for Noisy Image Watermark Removal",
       "url": "https://arxiv.org/abs/2505.05088",
       "releaseDate": "2025",
       "publisher": "Journal of Visual Communication and Image Representation (JVCIR, CCF-C, CAS Q3, JCR Q2)",
-      "summary": "First author."
+      "authorship": "First author"
+    },
+    {
+      "title": "ByteNet: Rethinking Multimedia File Fragment Classification through Visual Perspectives",
+      "url": "https://arxiv.org/abs/2410.20855",
+      "releaseDate": "2024",
+      "publisher": "IEEE Transactions on Multimedia (CCF-A, CAS Q1 Top, JCR Q1)",
+      "authorship": "First author"
+    },
+    {
+      "title": "Bitstream-Corrupted JPEG Images Are Restorable: Two-Stage Compensation and Alignment Framework for Image Restoration",
+      "url": "https://openaccess.thecvf.com/content/CVPR2023/html/Liu_Bitstream-Corrupted_JPEG_Images_Are_Restorable_Two-Stage_Compensation_and_Alignment_Framework_CVPR_2023_paper.html",
+      "releaseDate": "2023",
+      "publisher": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR, CCF-A)",
+      "authorship": "First author"
     },
     {
       "title": "A Byte Sequence Is Worth an Image: CNN for File Fragment Classification Using Bit Shift and n-Gram Embeddings",
       "url": "https://arxiv.org/abs/2304.06983",
       "releaseDate": "2023",
       "publisher": "IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS)",
-      "summary": "First author. Oral presentation."
-    },
-    {
-      "title": "HolyLight: A Nanophotonic Accelerator for Deep Learning in Data Centers",
-      "url": "https://doi.org/10.23919/DATE.2019.8715195",
-      "releaseDate": "2019",
-      "publisher": "Design, Automation & Test in Europe Conference (DATE, CCF-B)",
-      "summary": "Second author; my master's advisor is the first author."
-    },
-    {
-      "title": "Fine-Grained Task-Level Parallel and Low-Power H.264 Decoding in Multi-Core Systems",
-      "url": "https://doi.org/10.1109/PADSW.2018.8644865",
-      "releaseDate": "2018",
-      "publisher": "IEEE International Conference on Parallel and Distributed Systems (ICPADS, CCF-C)",
-      "summary": "First author."
+      "authorship": "First author",
+      "summary": "Oral presentation."
     },
     {
       "title": "MindReading: An Ultra-Low-Power Photonic Accelerator for EEG-Based Human Intention Recognition",
       "url": "https://arxiv.org/abs/2001.11954",
       "releaseDate": "2020",
       "publisher": "Asia and South Pacific Design Automation Conference (ASP-DAC, CCF-C)",
-      "summary": "Co-first author."
+      "authorship": "Co-first author"
+    },
+    {
+      "title": "HolyLight: A Nanophotonic Accelerator for Deep Learning in Data Centers",
+      "url": "https://doi.org/10.23919/DATE.2019.8715195",
+      "releaseDate": "2019",
+      "publisher": "Design, Automation & Test in Europe Conference (DATE, CCF-B)",
+      "authorship": "Second author",
+      "summary": "My master's advisor is the first author."
+    },
+    {
+      "title": "Fine-Grained Task-Level Parallel and Low-Power H.264 Decoding in Multi-Core Systems",
+      "url": "https://doi.org/10.1109/PADSW.2018.8644865",
+      "releaseDate": "2018",
+      "publisher": "IEEE International Conference on Parallel and Distributed Systems (ICPADS, CCF-C)",
+      "authorship": "First author"
     }
   ],
   "skills": [

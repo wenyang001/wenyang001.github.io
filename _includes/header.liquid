@@ -10,43 +10,17 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% unless is_about_page %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ site.baseurl }}/">
+      <a class="navbar-brand title{% if is_about_page %} home-scroll-brand{% endif %}" href="{{ about_url | relative_url }}">
+        <span class="brand-name">
           {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
+            {{ site.first_name }}
+            {{ site.middle_name }}
+            {{ site.last_name }}
           {% else %}
-            {{- site.title -}}
+            {{ site.title }}
           {% endif %}
-        </a>
-      {% else %}
-        <a class="navbar-brand title font-weight-lighter home-scroll-brand" href="{{ about_url | relative_url }}" aria-hidden="true">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- site.title -}}
-          {% endif %}
-        </a>
-      {% endunless %}
+        </span>
+      </a>
       <!-- Navbar Toggle -->
       <button
         class="navbar-toggler collapsed navbar-toggler-main"
@@ -171,6 +145,11 @@
           {% endif %}
         </ul>
       </div>
+      {% if page.language_url %}
+        <a class="lang-toggle" href="{{ page.language_url | relative_url }}" lang="{{ page.language_code }}">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>{{ page.language_label }}
+        </a>
+      {% endif %}
     </div>
   </nav>
   {% if site.enable_progressbar %}

@@ -3,23 +3,26 @@ layout: about
 title: About
 permalink: /
 subtitle: >
-  <span class="research-keywords"><span>Computer Vision</span> <span>Multimodal AI</span> <span>Vision-Language Models</span></span>
+  <strong>Research Fellow</strong> <span>Nanyang Technological University</span>
 language_url: /zh/
 language_label: 中文
 language_code: zh-CN
 contact_line: >
   <a class="contact-item" href="mailto:wenyang001@e.ntu.edu.sg"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>wenyang001@e.ntu.edu.sg</span></a>
   <span class="contact-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Singapore</span></span>
-  <a class="contact-item" href="/assets/pdf/LIU_WENYANG_CV.pdf" target="_blank" rel="noopener noreferrer" title="CV (PDF)" aria-label="CV (PDF)"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>CV</span></a>
-  <a class="contact-item" href="https://www.linkedin.com/in/wenyangliu"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-  <a class="contact-item" href="https://scholar.google.com/citations?user=gksRZlMAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
+  <span class="profile-resources">
+    <a class="contact-item" href="/assets/pdf/LIU_WENYANG_CV.pdf" target="_blank" rel="noopener noreferrer" title="CV (PDF)" aria-label="CV (PDF)"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>CV</span></a>
+    <a class="contact-item" href="https://www.linkedin.com/in/wenyangliu"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+    <a class="contact-item" href="https://scholar.google.com/citations?user=gksRZlMAAAAJ" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span>Scholar</span></a>
+  </span>
 
 intro: |
-  I am a **Research Fellow** at the Hyundai–NTU–A*STAR Corporate Lab, working with [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/). My research focuses on **computer vision and multimodal learning**, spanning image restoration, visual recognition, and foundation models for industrial perception.
+  My research focuses on **computer vision and multimodal learning** for industrial inspection and robotics. At the Hyundai–NTU–A*STAR Corporate Lab, I work with [Assoc. Prof. Wai Kin (Adams) Kong](https://personal.ntu.edu.sg/AdamsKong/) on vision-language models for few-shot and zero-shot anomaly detection and open-vocabulary robotic grasping.
 
-  I received my Ph.D. in Electrical and Electronic Engineering from **Nanyang Technological University**, advised by [Prof. Lap-Pui Chau](https://www.polyu.edu.hk/eee/people/academic-staff-and-teaching-staff/prof-chau-lap-pui/) (IEEE Fellow) and [Assoc. Prof. Kim-Hui Yap](https://dr.ntu.edu.sg/entities/person/Yap-Kim-Hui), and hold M.Eng. and B.Eng. degrees from **Chongqing University**. My work includes first-author papers at CVPR, ACM Multimedia, and IEEE Transactions on Multimedia, with **300+ citations** across **20+ publications**.
+  I earned my Ph.D. in Electrical and Electronic Engineering at **Nanyang Technological University**, advised by [Prof. Lap-Pui Chau](https://www.polyu.edu.hk/eee/people/academic-staff-and-teaching-staff/prof-chau-lap-pui/) (IEEE Fellow) and [Assoc. Prof. Kim-Hui Yap](https://dr.ntu.edu.sg/entities/person/Yap-Kim-Hui), and my M.Eng. and B.Eng. at **Chongqing University**. My first-author work spans [image restoration](#liu2023bitstream_cvpr) (CVPR), [super-resolution](#liu2026promptsr) (IEEE TMM), and [anomaly detection](#liu2026driftad) (ACM Multimedia).
 
-project_experience_label: research projects
+show_projects: false
+project_experience_label: Research Projects
 project_experience:
   - period: Nov 2025 – Present
     title: Industrial Robotic Perception
@@ -60,7 +63,7 @@ project_experience:
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false
+  image_circular: true
 
 selected_papers: true
 social: false
@@ -68,7 +71,7 @@ social: false
 announcements:
   enabled: true
   scrollable: false
-  limit: 5
+  limit: 3
 
 latest_posts:
   enabled: false

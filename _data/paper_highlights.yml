@@ -1,0 +1,27 @@
+liu2026comas:
+  en: CoMAS shares text anchors across CLIP and DINOv3 to detect and localize defects without training examples from the target category.
+  zh: CoMAS 让 CLIP 和 DINOv3 共享文本锚点，无需目标类别的训练样本即可检测并定位缺陷。
+liu2026driftad:
+  en: DriftAD adapts CLIP's text representations to local image features, improving defect localization with just one reference image.
+  zh: DriftAD 根据图像局部特征调整 CLIP 的文本表示，仅用一张参考图像即可改善缺陷定位效果。
+liu2026promptsr:
+  en: PromptSR uses a cascade of prompts to recover fine image detail with just 780,000 model parameters.
+  zh: PromptSR 通过级联提示恢复图像细节，模型仅含 78 万个参数。
+liu2025ssh:
+  en: SSH-Net learns to remove noisy watermarks without paired examples of watermarked and clean images.
+  zh: SSH-Net 通过自监督学习去除噪声水印，训练时无需成对的水印图像与干净图像。
+liu2024bytenet:
+  en: ByteNet combines raw bytes with their visual representations to identify file types from fragments without metadata.
+  zh: ByteNet 融合原始字节与视觉表示，在缺少元数据时从文件碎片中识别文件类型。
+liu2023bitstream_cvpr:
+  en: A two-stage method compensates for lost image content and realigns displaced regions in JPEG images damaged by bitstream errors.
+  zh: 通过内容补偿与空间对齐，分两步修复 JPEG 码流损坏导致的图像内容缺失与区域错位。
+liu2023byte:
+  en: Byte2Image turns byte sequences into images so a convolutional network can learn patterns within and across bytes.
+  zh: Byte2Image 将字节序列转换为图像，使卷积神经网络能够同时学习字节内部和字节之间的模式。
+lou2020mindreading:
+  en: MindReading uses a low-power photonic accelerator to infer human intent from EEG signals in real time.
+  zh: MindReading 利用低功耗光子加速器，从脑电信号中实时识别人的意图。
+liu2019holylight:
+  en: HolyLight achieves 13 times the inference throughput per watt of a ReRAM baseline using a nanophotonic accelerator.
+  zh: HolyLight 采用纳米光子加速器，推理时的单位功耗吞吐量达到 ReRAM 基线的 13 倍。

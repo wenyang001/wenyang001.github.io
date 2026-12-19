@@ -5,23 +5,16 @@ layout: default
 <div class="post about-page">
   <div class="about-lead">
     <header class="post-header">
-      <div class="profile-heading">
-        <h1 class="post-title">
-          {% if site.title == 'blank' %}
-            <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-            {{ site.last_name }}
-          {% else %}
-            {{ site.title }}
-          {% endif %}
-        </h1>
-        {% if page.language_url -%}
-          <a class="lang-toggle" href="{{ page.language_url | relative_url }}" lang="{{ page.language_code }}">{{ page.language_label }}</a>
-        {%- endif %}
-      </div>
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          {{ site.first_name }}
+          {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
       <p class="desc">{{ page.subtitle }}</p>
-      {% if page.contact_line %}
-        <p class="header-contact">{{ page.contact_line }}</p>
-      {% endif %}
     </header>
 
     {% if page.profile %}
@@ -33,7 +26,7 @@ layout: default
           {% else %}
             {% assign profile_image_class = 'img-fluid rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: 768px) 210px, 112px{% endcapture %}
+          {% capture sizes %}(min-width: 840px) 196px, (min-width: 768px) 136px, 112px{% endcapture %}
           {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt="Wenyang Liu" cache_bust=true %}
         {% endif %}
         {% if page.profile.more_info %}
@@ -42,6 +35,9 @@ layout: default
       </aside>
     {% endif %}
 
+    {% if page.contact_line %}
+      <div class="header-contact">{{ page.contact_line }}</div>
+    {% endif %}
     <div class="about-summary">
       {{ page.intro | markdownify }}
     </div>
@@ -51,13 +47,17 @@ layout: default
     {{ content }}
 
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">{{ page.announcements_label | default: 'news' }}</a>
-      </h2>
+      <div class="about-section-heading">
+        <h2>{{ page.announcements_label | default: 'News' }}</h2>
+        <a href="{{ page.announcements.url | default: '/news/' | relative_url }}">
+          {% if page.lang == 'zh-CN' %}全部消息{% else %}All news{% endif %}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
       {% include profile_news.liquid %}
     {% endif %}
 
-    {% if page.project_experience %}
+    {% if page.show_projects and page.project_experience %}
       <h2>{{ page.project_experience_label | default: 'project experience' }}</h2>
       {% include project_experience.liquid projects=page.project_experience %}
     {% endif %}
@@ -70,9 +70,13 @@ layout: default
     {% endif %}
 
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">{{ page.selected_papers_label | default: 'selected publications' }}</a>
-      </h2>
+      <div class="about-section-heading">
+        <h2>{{ page.selected_papers_label | default: 'Selected Publications' }}</h2>
+        <a href="{{ '/publications/' | relative_url }}">
+          {% if page.lang == 'zh-CN' %}全部论文{% else %}All publications{% endif %}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
       <div class="publications about-selected-publications">
         {% bibliography --group_by none --query @*[homepage=true]* --template about_bib %}
       </div>
